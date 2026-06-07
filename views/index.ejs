@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📝 Note App</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📝 Ứng dụng Ghi Chú</h1>
+    <p class="subtitle">Quản lý ghi chú cá nhân đơn giản</p>
+
+    <!-- Form thêm ghi chú -->
+    <div class="card form-card">
+      <h2>➕ Thêm ghi chú mới</h2>
+      <form action="/add" method="POST">
+        <input
+          type="text"
+          name="title"
+          placeholder="Tiêu đề ghi chú..."
+          required
+        />
+        <textarea
+          name="content"
+          placeholder="Nội dung ghi chú (tùy chọn)..."
+          rows="3"
+        ></textarea>
+        <button type="submit" class="btn-add">Thêm ghi chú</button>
+      </form>
+    </div>
+
+    <!-- Danh sách ghi chú -->
+    <div class="notes-section">
+      <h2>📋 Danh sách ghi chú (<%= notes.length %>)</h2>
+
+      <% if (notes.length === 0) { %>
+        <div class="empty-state">
+          <p>Chưa có ghi chú nào. Hãy thêm ghi chú đầu tiên!</p>
+        </div>
+      <% } else { %>
+        <div class="notes-grid">
+          <% notes.forEach(note => { %>
+            <div class="note-card">
+              <div class="note-header">
+                <h3><%= note.title %></h3>
+                <form action="/delete/<%= note.id %>" method="POST">
+                  <button type="submit" class="btn-delete" 
+                    onclick="return confirm('Xóa ghi chú này?')">🗑️</button>
+                </form>
+              </div>
+              <% if (note.content) { %>
+                <p class="note-content"><%= note.content %></p>
+              <% } %>
+              <small class="note-date">
+                🕐 <%= new Date(note.created_at).toLocaleString('vi-VN') %>
+              </small>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>
